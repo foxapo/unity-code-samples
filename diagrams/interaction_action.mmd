@@ -1,0 +1,25 @@
+sequenceDiagram
+  autonumber
+  participant PI as PlayerInteraction
+  participant UI as UI_InteractionSystem
+  participant Target as Interactable Entity
+  participant IS as EntityInteractionSystem
+  participant AR as ActionRuntime
+  participant AT as ActionTemplate
+
+  loop every 0.1s
+    PI->>PI: OverlapSphereNonAlloc(aimPoint)
+    PI->>Target: find EntityBase/InteractionForwarder
+    PI->>UI: InteractableChanged(target)
+  end
+
+  Note over UI: UI queries first valid action
+  UI->>IS: GetActions(actor)
+  IS->>AR: ActionCondition(actor)
+  AR->>AT: Template.ActionCondition(owner, actor)
+  UI->>UI: show tooltip + set cursor
+
+  Note over PI: Interact input performed
+  PI->>IS: TryGetActions(actor)
+  IS->>AR: StartInteraction(actor)
+  AR->>AT: OnActionStart(owner, actor)

@@ -1,0 +1,20 @@
+sequenceDiagram
+  autonumber
+  participant Game as _Core.Game
+  participant Level as _Core.Level
+  participant UIMan as _UI.UI_Manager
+  participant Player as _Game.Entity.PlayerEntity
+
+  Game->>Game: Awake() (init Input, music lowpass)
+  Game->>Game: Start() register UI/Game events
+  Game->>Game: InitStart() (async)
+  Game->>Game: LoadLevelAsync(LevelTemplate)
+  Game->>Level: FindAnyObjectByType<Level>()
+  Game->>Game: InitializeLevelTemplate()
+  Game->>Game: LoadScene(UI)
+  Game->>Game: LoadScene(Player)
+  Player->>Game: RegisterPlayer(this)
+  Game->>UIMan: Events.Game.PlayerChanged
+  UIMan->>UIMan: SetOwner(player) on all UI systems
+  Game->>Game: StartLevel() => GameState.Running
+  Game->>UIMan: Events.Game.GameStateChanged
